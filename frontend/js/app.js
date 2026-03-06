@@ -1,5 +1,5 @@
 // ========================================
-// Job Portal System - Main JavaScript
+// Global Configuration
 // ========================================
 
 const API_BASE_URL = "https://job-portal-system-wbvv.onrender.com";
