@@ -2,7 +2,7 @@
 // Job Portal System - Main JavaScript
 // ========================================
 
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = "https://job-portal-system-wbvv.onrender.com";
 
 // ========================================
 // Authentication Management
