@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Jobs - Job Portal System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                💼 <span>JobPortal</span>
+            </div>
+            <div class="navbar-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="jobs.html" class="nav-link active">Browse Jobs</a>
+                <span id="userNav"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Jobs Container -->
+    <div class="jobs-page-container">
+        <!-- Filters Sidebar -->
+        <aside class="filters-sidebar">
+            <h3>🔍 Filters</h3>
+
+            <div class="filter-group">
+                <label>Job Type</label>
+                <div>
+                    <label><input type="checkbox" name="jobType" value="Full-time"> Full-time</label>
+                    <label><input type="checkbox" name="jobType" value="Part-time"> Part-time</label>
+                    <label><input type="checkbox" name="jobType" value="Contract"> Contract</label>
+                    <label><input type="checkbox" name="jobType" value="Remote"> Remote</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Experience Level</label>
+                <div>
+                    <label><input type="checkbox" name="experience" value="Entry"> Entry Level</label>
+                    <label><input type="checkbox" name="experience" value="Mid"> Mid Level</label>
+                    <label><input type="checkbox" name="experience" value="Senior"> Senior</label>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="resetFilters()" style="width: 100%; margin-top: 20px;">Reset Filters</button>
+        </aside>
+
+        <!-- Jobs List -->
+        <main class="jobs-main">
+            <div class="jobs-header">
+                <div>
+                    <h1>💼 Available Jobs</h1>
+                    <p id="jobsCount">Loading jobs...</p>
+                </div>
+                <input type="text" id="searchInput" placeholder="Search jobs..." class="search-input">
+            </div>
+
+            <div id="jobsList" class="jobs-grid"></div>
+
+            <div id="noJobs" style="display: none; text-align: center; padding: 40px;">
+                <h3>😔 No jobs found</h3>
+                <p>Try adjusting your filters</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Job Detail Modal -->
+    <div id="jobModal" class="modal" style="display: none;">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="modalJobTitle"></h2>
+                <button class="modal-close" onclick="closeJobModal()">&times;</button>
+            </div>
+
+            <div id="jobDetailContent" class="job-detail">
+                <!-- Content will be populated via JavaScript -->
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeJobModal()">Close</button>
+                <button class="btn btn-primary" id="applyBtn" onclick="redirectToApply()">📄 Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/jobs.js"></script>
+</body>
+</html>
